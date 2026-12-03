@@ -10,9 +10,9 @@ export const Header = () => {
         <Link to="/season" className="header_item">
           Season
         </Link>
-        <Link to="/awards" className="header_item">
+        {/* <Link to="/awards" className="header_item">
           Awards
-        </Link>
+        </Link> */}
         <Link to="/dry" className="header_item">
           Dry Streaks
         </Link>
