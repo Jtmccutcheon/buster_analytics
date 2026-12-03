@@ -352,11 +352,13 @@
 .avatar {
   border-radius: 50%;
   width: 64px;
+  height: 64px;
 }
 
 .small_avatar {
   border-radius: 50%;
   width: 32px;
+  height: 32px;
 }
 
 .stats_selected {

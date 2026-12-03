@@ -7,7 +7,7 @@ import { BusterLine } from './graphs/BusterLine';
 import { BusterBar } from './graphs/BusterBar';
 import { BusterCompose } from './graphs/BusterCompose';
 import { BusterPieA } from './graphs/BusterPieA';
-import { BusterPieB } from './graphs/BusterPieB';
+// import { BusterPieB } from './graphs/BusterPieB';
 import { BusterRadar } from './graphs/BusterRadar';
 import { BusterRadical } from './graphs/BusterRadical';
 import { BusterFunnel } from './graphs/BusterFunnel';
@@ -47,7 +47,8 @@ export const Graphs = () => {
       <BusterBar data={d} />
       <BusterCompose data={d} />
       <BusterTree data={d} />
-      <BusterPieB data={d} />
+      {/***** TODO need to fix clipping issue with legend before bringing this one back */}
+      {/* <BusterPieB data={d} /> */}
       <BusterPieA data={d} />
       <BusterRadical data={d} />
       <BusterRadar data={d} />

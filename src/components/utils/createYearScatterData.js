@@ -28,9 +28,9 @@ export const createYearScatterData = busters => {
 
 const getY = (dates, date) => {
   const slicer = date.slice(0, 4);
-  const poop = dates.filter(d => d.startsWith(slicer));
-  const bloop = poop.map(d => moment(d).format('YYYY-MM-DD'));
-  const doop = bloop.indexOf(date);
+  const filteredDates = dates.filter(d => d.startsWith(slicer));
+  const formatDates = filteredDates.map(d => moment(d).format('YYYY-MM-DD'));
+  const dateIndex = formatDates.indexOf(date);
 
-  return doop + 1;
+  return dateIndex + 1;
 };
