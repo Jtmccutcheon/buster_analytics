@@ -6,10 +6,12 @@ const monthStart = (year, monthIndex) =>
     .startOf('month')
     .format('YYYY-MM-DD');
 
-export const createXaxisTicks = () => {
-  const date = new Date();
-  const year = date.getFullYear();
-  let month = date.getMonth();
+export const createXaxisTicks = (
+  selectedYear = new Date().getFullYear().toString(),
+) => {
+  const currentDate = new Date();
+  const year = Number(selectedYear);
+  let month = year === currentDate.getFullYear() ? currentDate.getMonth() : 11;
   const base = -1;
   const res = [];
 

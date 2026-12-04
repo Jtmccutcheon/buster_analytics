@@ -30,9 +30,10 @@ const CustomTooltip = props => {
 };
 
 const xFormat = date => moment(date).startOf('month').format('MMM');
-const ticks = createXaxisTicks();
-
-export const BusterScatter = ({ busters, data }) => {
+export const BusterScatter = ({ busters, data, year }) => {
+  const ticks = createXaxisTicks(year);
+  const monthCount =
+    Number(year) === new Date().getFullYear() ? new Date().getMonth() + 1 : 12;
   return (
     busters.length > 0 && (
       <div className="stats_graph">
@@ -57,7 +58,7 @@ export const BusterScatter = ({ busters, data }) => {
               scale={'point'}
               interval={0}
               tickFormatter={xFormat}
-              tickCount={new Date().getMonth() + 1}
+              tickCount={monthCount}
               ticks={ticks}
               allowDuplicatedCategory={false}
               allowDataOverflow={true}

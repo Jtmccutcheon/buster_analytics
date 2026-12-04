@@ -1,10 +1,10 @@
 import moment from 'moment';
 import { createScatterXaxis } from './createScatterXaxis';
 
-export const createYearScatterData = busters => {
+export const createYearScatterData = (busters, year) => {
   if (!busters) return [];
 
-  const dates = createScatterXaxis();
+  const dates = createScatterXaxis(year);
   const defaultData = dates.map(d => ({
     x: d,
     y: -1,

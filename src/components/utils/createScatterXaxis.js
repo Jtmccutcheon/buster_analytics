@@ -11,10 +11,12 @@ const monthDates = (year, monthIndex) =>
         .format('YYYY-MM-DD'),
     );
 
-export const createScatterXaxis = () => {
-  const date = new Date();
-  const year = date.getFullYear();
-  let month = date.getMonth();
+export const createScatterXaxis = (
+  selectedYear = new Date().getFullYear().toString(),
+) => {
+  const currentDate = new Date();
+  const year = Number(selectedYear);
+  let month = year === currentDate.getFullYear() ? currentDate.getMonth() : 11;
 
   const res = [];
   const base = -1;

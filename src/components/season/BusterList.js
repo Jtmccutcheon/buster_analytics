@@ -6,7 +6,7 @@ import { BusterListItem } from './BusterListItem';
 
 export const BusterList = ({
   showMenu,
-  data,
+  busters,
   dispatchUserSelectedBusters,
   userSelectedBusters,
   width,
@@ -26,7 +26,7 @@ export const BusterList = ({
 
   const selectAll = () => {
     clearBusters();
-    data.bustersByYear.forEach((buster, index) =>
+    busters.forEach((buster, index) =>
       dispatchUserSelectedBusters({
         type: 'TOGGLE_BUSTER',
         payload: {
@@ -50,7 +50,7 @@ export const BusterList = ({
         {showMenu && (
           <div>
             <SelectAndClear clearBusters={clearBusters} selectAll={selectAll} />
-            {data.bustersByYear.map((b, index) => (
+            {busters.map((b, index) => (
               <BusterListItem
                 buster={b}
                 toggleBuster={toggleBuster}

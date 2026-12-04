@@ -316,9 +316,20 @@
 }
 
 .season {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
   font-size: 25px;
   font-weight: bold;
   margin: 1rem;
+}
+
+.season_year {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 16px;
 }
 
 .stats_busters {

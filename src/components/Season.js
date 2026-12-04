@@ -1,6 +1,6 @@
 import { useState, useReducer } from 'react';
 import { useQuery } from 'graphql-hooks';
-import { BUSTERS_BY_YEAR } from '../queries';
+import { DEFAULT_QUERY } from '../queries';
 import { initialBusters, seasonBusters } from '../reducers/seasonBusters';
 import { createScatterData } from './utils/createScatterData';
 import { createYearScatterData } from './utils/createYearScatterData';
@@ -14,11 +14,9 @@ import { BusterScatter } from './graphs/BusterScatter';
 import { BusterYearScatter } from './graphs/BusterYearScatter';
 
 export const Season = () => {
-  const year = new Date().getFullYear().toString();
-  const { loading, error, data } = useQuery(BUSTERS_BY_YEAR, {
-    variables: { year },
-  });
-
+  const currentYear = new Date().getFullYear().toString();
+  const [selectedYear, setSelectedYear] = useState(currentYear);
+  const { loading, error, data } = useQuery(DEFAULT_QUERY);
   const [showMenu, setShowMenu] = useState(true);
   const [userSelectedBusters, dispatchUserSelectedBusters] = useReducer(
     seasonBusters,
@@ -26,11 +24,39 @@ export const Season = () => {
   );
   const { width } = useWindowSize();
   const toggleMenu = () => setShowMenu(!showMenu);
-  const d = createScatterData(userSelectedBusters);
-  const yd = createYearScatterData(userSelectedBusters);
 
   if (loading) return <Loading />;
   if (error) return <Error />;
+
+  const years = Array.from(
+    new Set([
+      currentYear,
+      ...data.busters.flatMap(buster =>
+        (buster.datesWon || []).map(date => String(date).slice(0, 4)),
+      ),
+    ]),
+  ).sort((a, b) => Number(b) - Number(a));
+  const bustersForYear = data.busters
+    .map(buster => ({
+      ...buster,
+      datesWon: (buster.datesWon || []).filter(date =>
+        String(date).startsWith(selectedYear),
+      ),
+    }))
+    .filter(buster => buster.datesWon.length > 0);
+  const selectedBustersForYear = userSelectedBusters.map(selectedBuster => {
+    const buster = data.busters.find(item => item.id === selectedBuster.id);
+    return {
+      ...buster,
+      fill: selectedBuster.fill,
+      shape: selectedBuster.shape,
+      datesWon: (buster?.datesWon || []).filter(date =>
+        String(date).startsWith(selectedYear),
+      ),
+    };
+  });
+  const d = createScatterData(selectedBustersForYear, selectedYear);
+  const yd = createYearScatterData(selectedBustersForYear, selectedYear);
 
   return (
     <div>
@@ -39,18 +65,33 @@ export const Season = () => {
           showMenu={showMenu}
           toggleMenu={toggleMenu}
           width={width}
-          data={data}
+          busters={bustersForYear}
           dispatchUserSelectedBusters={dispatchUserSelectedBusters}
           userSelectedBusters={userSelectedBusters}
         />
         <div className={showMenu ? 'right' : 'right_collapsed'}>
-          <SeasonTitle busters={userSelectedBusters} />
-          <BusterScatter data={d} busters={userSelectedBusters} />
+          <SeasonTitle
+            busters={userSelectedBusters}
+            year={selectedYear}
+            years={years}
+            onYearChange={setSelectedYear}
+          />
+          <h2>Monthly Breakdown</h2>
+          <BusterScatter
+            data={d}
+            busters={selectedBustersForYear}
+            year={selectedYear}
+          />
           <SelectedBuster
             showMenu={showMenu}
-            userSelectedBusters={userSelectedBusters}
+            userSelectedBusters={selectedBustersForYear}
           />
-          <BusterYearScatter data={yd} busters={userSelectedBusters} />
+          <h2>Yearly Breakdown</h2>
+          <BusterYearScatter
+            data={yd}
+            busters={selectedBustersForYear}
+            year={selectedYear}
+          />
         </div>
       </div>
     </div>
